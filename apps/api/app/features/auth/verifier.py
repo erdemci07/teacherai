@@ -12,7 +12,10 @@ class FirebaseTokenVerifier:
             raise RuntimeError("Identity service unavailable") from None
         except (auth.InvalidIdTokenError, auth.UserDisabledError, auth.UserNotFoundError):
             raise ValueError("Invalid identity") from None
-        if decoded.get("firebase", {}).get("sign_in_provider") == "anonymous":
-            from fastapi import HTTPException
-            raise HTTPException(403, "Registered account required.")
-        return AuthenticatedUser(uid=decoded["uid"],email=decoded.get("email"),name=decoded.get("name"),auth_time=decoded.get("auth_time"))
+        return AuthenticatedUser(
+            uid=decoded["uid"],
+            email=decoded.get("email"),
+            name=decoded.get("name"),
+            is_anonymous=decoded.get("firebase", {}).get("sign_in_provider") == "anonymous",
+            auth_time=decoded.get("auth_time"),
+        )

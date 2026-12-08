@@ -55,6 +55,19 @@ def test_post_requires_auth_before_reading_body(route):
         )
 
 
+def test_anonymous_account_can_only_use_the_solve_flow():
+    app = create_app()
+    authenticated_client(app)
+    client = TestClient(app, headers={"Authorization": "Bearer guest-a"})
+
+    analyze = client.post(PREFIX + "/vision/analyze")
+    assert analyze.status_code == 400 and analyze.json()["error"] == "image_required"
+    generate = client.post(PREFIX + "/lessons/generate", json={"analysis_id": "missing"})
+    assert generate.status_code == 404
+    assert client.get(PREFIX + "/students/me/history").status_code == 403
+    assert client.post(PREFIX + "/students/me/profile", json={}).status_code == 403
+
+
 def test_admission_quotas_and_duplicate_key():
     app = create_app(
         Settings(

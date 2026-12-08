@@ -3,12 +3,23 @@ from fastapi import HTTPException
 from starlette.concurrency import run_in_threadpool
 from starlette.requests import Request
 from starlette.responses import JSONResponse
-from ..features.auth.dependencies import AuthenticationRequired, require_user
+from ..features.auth.dependencies import AuthenticationRequired, require_solve_user, require_user
 
 
 # Oturum gerektirmeyen tek yazma yolu: Auth hesabı silindikten sonra sonucu makbuzla
 # sorgulamak içindir (TA-001B, F). Gövdesi küçük sınırla okunur.
 PUBLIC_POSTS = {"/account/deletion/receipt": 2048}
+SOLVE_POSTS = {"/vision/analyze", "/lessons/generate"}
+
+
+def _requires_registered_account(path: str, api_prefix: str) -> bool:
+    relative_path = path.removeprefix(api_prefix)
+    if relative_path in SOLVE_POSTS:
+        return False
+    return not (
+        relative_path.startswith("/vision/analyses/")
+        and relative_path.endswith("/clarification")
+    )
 
 
 class BodyLimit:
@@ -26,9 +37,14 @@ class BodyLimit:
         public = scope["path"].removeprefix(self.settings.api_prefix) if scope["method"] == "POST" else None
         if public in PUBLIC_POSTS:
             return await self._read(scope, receive, send, PUBLIC_POSTS[public])
+        user_dependency = (
+            require_user
+            if _requires_registered_account(scope["path"], self.settings.api_prefix)
+            else require_solve_user
+        )
         try:
             await run_in_threadpool(
-                require_user, request, request.headers.get("authorization"), container
+                user_dependency, request, request.headers.get("authorization"), container
             )
         except AuthenticationRequired:
             return await JSONResponse({"error": "authentication_required"}, 401)(

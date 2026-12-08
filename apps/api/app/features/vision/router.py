@@ -2,7 +2,7 @@ from typing import Annotated
 
 from apps.api.app.core.admission import admitted
 from apps.api.app.core.dependencies import get_student_service, get_vision_service
-from apps.api.app.features.account.dependencies import active_user
+from apps.api.app.features.account.dependencies import active_solve_user
 from apps.api.app.features.auth.schemas import AuthenticatedUser
 from apps.api.app.features.education.source import ClarificationRequest
 from apps.api.app.features.students.service import StudentService
@@ -45,7 +45,7 @@ async def clarify_question(
     analysis_id: str,
     body: ClarificationRequest,
     response: Response,
-    user: Annotated[AuthenticatedUser, Depends(active_user)],
+    user: Annotated[AuthenticatedUser, Depends(active_solve_user)],
     students: Annotated[StudentService, Depends(get_student_service)],
 ) -> ApiResponse[VisionAnalysis]:
     """Öğrencinin tek bir belirsizlik için seçimi; yalnızca belirlenimci denetim yeniden çalışır.

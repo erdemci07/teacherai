@@ -5,6 +5,8 @@ from apps.api.app.features.auth.schemas import AuthenticatedUser
 
 class TestTokenVerifier:
     def verify(self, token):
+        if token == "guest-a":
+            return AuthenticatedUser(uid=token, is_anonymous=True)
         if token not in {"student-a", "student-b"}:
             raise ValueError("invalid")
         return AuthenticatedUser(uid=token)

@@ -26,14 +26,19 @@ def _user(authorization: str | None, container: Container, required: bool):
         raise HTTPException(503, "Authentication service unavailable.") from None
 
 
-def require_user(
+def _require_user(
     request: Request,
-    authorization: Annotated[str | None, Header()] = None,
-    container: Container = Depends(get_container),
+    authorization: str | None,
+    container: Container,
+    *,
+    allow_anonymous: bool,
 ) -> AuthenticatedUser:
     if hasattr(request.state, "authenticated_user"):
-        return request.state.authenticated_user
-    user = _user(authorization, container, True)
+        user = request.state.authenticated_user
+    else:
+        user = _user(authorization, container, True)
+    if user.is_anonymous and not allow_anonymous:
+        raise HTTPException(403, "Registered account required.")
     mode = container.settings.app_check_mode
     if mode != "off":
         from firebase_admin import app_check
@@ -56,6 +61,22 @@ def require_user(
                 raise HTTPException(503, "App attestation unavailable.") from None
     request.state.authenticated_user = user
     return user
+
+
+def require_user(
+    request: Request,
+    authorization: Annotated[str | None, Header()] = None,
+    container: Container = Depends(get_container),
+) -> AuthenticatedUser:
+    return _require_user(request, authorization, container, allow_anonymous=False)
+
+
+def require_solve_user(
+    request: Request,
+    authorization: Annotated[str | None, Header()] = None,
+    container: Container = Depends(get_container),
+) -> AuthenticatedUser:
+    return _require_user(request, authorization, container, allow_anonymous=True)
 
 
 def optional_user(
