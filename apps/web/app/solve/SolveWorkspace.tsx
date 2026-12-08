@@ -5,10 +5,7 @@ import { analyzeQuestionImage, clarifyQuestion, ImageStatus, VisionAnalysis, Vis
 import { choiceMismatchNotice, questionState, type QuestionState } from '../lib/clarification';
 import { ClarificationPanel } from './ClarificationPanel';
 import { generateLesson, GeneratedLesson, LessonApiError } from '../lib/lesson-api';
-import Link from 'next/link';
 import { useAuth } from '../auth/AuthProvider';
-import { getFirebaseAuth, firebaseConfigured } from '../lib/firebase';
-import { signInAnonymously } from 'firebase/auth';
 import { InteractionPanel } from './InteractionPanel';
 import { AnalysisLoading } from './AnalysisLoading';
 import { ErrorBanner } from './ErrorBanner';
@@ -38,16 +35,13 @@ const fileKey = (value: File) => `${value.name}:${value.size}:${value.lastModifi
 
 export function SolveWorkspace() {
   const [state, setState] = useState<SolveState>('idle');
-  const {user, loading} = useAuth();
+  const {user, loading, authError} = useAuth();
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState('');
   const [previewAvailable, setPreviewAvailable] = useState(false);
   const [analysis, setAnalysis] = useState<VisionAnalysis | null>(null);
   const [result, setResult] = useState<GeneratedLesson | null>(null);
   const [error, setError] = useState('');
-  const [guestPending, setGuestPending] = useState(false);
-  const [guestError, setGuestError] = useState('');
-  const guestAttempted = useRef(false);
   const [dragging, setDragging] = useState(false);
   const [showText, setShowText] = useState(false);
   const [selectedFileKey, setSelectedFileKey] = useState('');
@@ -77,31 +71,6 @@ export function SolveWorkspace() {
     if (!lessonScrollSignal) return;
     lessonStartRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }, [lessonScrollSignal]);
-
-  useEffect(() => {
-    if (loading || user || guestAttempted.current) return;
-    guestAttempted.current = true;
-    setGuestPending(true);
-    void Promise.resolve()
-      .then(async () => {
-        if (!firebaseConfigured) throw new Error('Firebase yapılandırması bulunamadı.');
-        const auth = getFirebaseAuth();
-        await auth.authStateReady();
-        if (!auth.currentUser) await signInAnonymously(auth);
-      })
-      .catch((caught: unknown) => {
-        const code =
-          caught instanceof Error && 'code' in caught && typeof caught.code === 'string'
-            ? caught.code
-            : undefined;
-        setGuestError(
-          code === 'auth/operation-not-allowed'
-            ? 'Misafir girişi kapalı. Firebase Authentication ayarlarından Anonymous girişini etkinleştirin.'
-            : 'Misafir oturumu açılamadı. Firebase yapılandırmasını kontrol edin.',
-        );
-      })
-      .finally(() => setGuestPending(false));
-  }, [loading, user]);
 
   const select = (selected: File) => {
     const mediaType = selected.type.toLowerCase();
@@ -203,8 +172,9 @@ export function SolveWorkspace() {
     setPreviewAvailable(false);
   };
 
-  if (loading || guestPending || (!user && !guestError)) return <p role="status">Soru çözme hazırlanıyor…</p>;
-  if (!user) return <main><p role="alert">{guestError || 'Misafir oturumu açılamadı.'}</p><Link href="/login">Hesabınla giriş yap</Link></main>;
+  if (loading) return <p role="status">TeacherAI hazırlanıyor…</p>;
+  if (authError) return <main><p role="alert">{authError}</p></main>;
+  if (!user) return <p role="status">Oturum hazırlanıyor…</p>;
   return <div className={`solvePage solveState-${state}`} onPaste={pasted}>
     <input ref={cameraRef} className="visuallyHidden" type="file" accept="image/*" capture="environment" onChange={changed} disabled={busy} aria-label="Arka kamerayla soru fotoğrafı çek" />
     <input ref={galleryRef} className="visuallyHidden" type="file" accept="image/*" onChange={changed} disabled={busy} aria-label="Galeriden soru görseli seç" />
@@ -269,11 +239,11 @@ export function SolveWorkspace() {
             <LearningWorkspace board={<TeacherBoard result={result} />}>
             {mismatch && <p className="choiceMismatch" role="note">{mismatch}</p>}
             <section key={result.lesson.lesson_plan_id} className="afterSolutionActions" aria-label="Çözüm sonrası işlemler">
-              {!user.isAnonymous && <InteractionPanel lesson={result.lesson} />}
-              {!user.isAnonymous && <ShareSolution result={result} />}
+              <InteractionPanel lesson={result.lesson} />
+              <ShareSolution result={result} />
               <button className="textToggle" onClick={() => setShowText(!showText)} aria-expanded={showText}>{showText ? 'Metin anlatımını gizle' : 'Metin olarak göster'}</button>
               {showText && <LessonText lesson={result.lesson} />}
-              {!user.isAnonymous && <SolutionFeedback result={result} />}
+              <SolutionFeedback result={result} />
             </section>
             </LearningWorkspace>
             {process.env.NEXT_PUBLIC_TEACHERAI_DEBUG === 'true' && <details className="technicalDetails"><summary>Teknik detaylar</summary><pre>{JSON.stringify(result, null, 2)}</pre></details>}
