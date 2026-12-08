@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// RELEASE-MATH-V1 §4.2: mobil düzen testleri. Önce `npm run e2e:build` (sahte oturumlu statik derleme), sonra
+// RELEASE-MATH-V1 §4.2: mobil düzen testleri. Önce `npm run e2e:build` (sahte oturumlu statik derleme, apps/web/out-e2e), sonra
 // `npm run test:e2e`. API çağrıları testte yakalanır; ağa çıkılmaz.
 const port = Number(process.env.E2E_PORT ?? 4173);
 
@@ -12,7 +12,7 @@ export default defineConfig({
   workers: process.env.CI ? 2 : undefined,
   reporter: process.env.CI ? [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]] : 'list',
   use: { baseURL: `http://127.0.0.1:${port}`, trace: 'retain-on-failure', locale: 'tr-TR' },
-  webServer: { command: 'node e2e/serve.mjs apps/web/out', url: `http://127.0.0.1:${port}/`, reuseExistingServer: !process.env.CI },
+  webServer: { command: 'node e2e/serve.mjs apps/web/out-e2e', url: `http://127.0.0.1:${port}/`, reuseExistingServer: !process.env.CI },
   // Derleme çıktısı denetimi (pwa.spec.ts) bir kez, kendi projesinde koşar; cihaz projeleri yalnız düzen testlerini alır.
   projects: [
     { name: 'pwa-build', testMatch: /pwa\.spec\.ts/, use: { ...devices['Desktop Chrome'] } },

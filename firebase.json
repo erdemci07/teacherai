@@ -1,5 +1,8 @@
 {
   "hosting": {
+    "predeploy": [
+      "node apps/web/scripts/check-release-build.mjs"
+    ],
     "public": "apps/web/out",
     "ignore": [
       "firebase.json",

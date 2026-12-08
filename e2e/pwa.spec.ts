@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // RELEASE-MATH-V1 §5: derlenmiş statik çıktıda manifest, Safari bağlantı etiketleri ve simgeler.
-const OUT = join('apps', 'web', 'out');
+const OUT = join('apps', 'web', 'out-e2e');
 
 test.describe('PWA ve Safari simgeleri', () => {
   test('manifest geçerli ve simgeleri gösteriyor', async ({ request }) => {

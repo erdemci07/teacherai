@@ -27,3 +27,5 @@ evals/runs/
 # RELEASE-MATH-V1: Playwright çıktıları
 test-results/
 playwright-report/
+apps/web/out-e2e/
+.firebase/
