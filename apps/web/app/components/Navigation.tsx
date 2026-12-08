@@ -14,7 +14,7 @@ export function Navigation() {
           <Logo />
         </Link>
         <div className="appHeaderActions">
-          {!loading && user ? (
+          {!loading && user && !user.isAnonymous ? (
             <button className="ghostButton navLogout" onClick={logout}>Çıkış</button>
           ) : (
             <Link href="/login" className="ghostButton">Giriş</Link>
