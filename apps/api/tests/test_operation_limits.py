@@ -70,20 +70,29 @@ def test_default_daily_budget_covers_eight_full_lessons():
     [{"vision": "low"}, {"interaction": "none"}, {"lessons": "extreme"}, {"lesson": "low"}],
 )
 def test_unsupported_effort_rejected(value):
-    # Mevcut gpt-4.1-mini reasoning almaz; bilinmeyen seviye ve işlem adı da reddedilir.
+    # gpt-4.1-mini reasoning almaz (artık varsayılan değil; açıkça verilir); bilinmeyen seviye ve işlem adı da reddedilir.
     with pytest.raises(ValidationError):
-        Settings(reasoning_effort_by_operation=value)
+        Settings(openai_vision_model="gpt-4.1-mini", openai_interaction_model="gpt-4.1-mini",
+                 reasoning_effort_by_operation=value)
 
 
 @pytest.mark.asyncio
 async def test_reasoning_effort_reaches_provider_only_when_configured():
-    settings = Settings(reasoning_effort_by_operation={"lessons": "low"})
+    # RELEASE-MATH-V1: açık ayar önce gelir; varsayılan model kendi varsayılan düzeyini alır; reasoning almayan
+    # başka bir modele (gpt-4.1-mini) hiçbir düzey gönderilmez.
+    settings = Settings(reasoning_effort_by_operation={"lessons": "low"}, openai_interaction_model="gpt-4.1-mini")
     parse = AsyncMock(return_value=SimpleNamespace(status="completed", usage=None, output_parsed={"ok": True}))
     token = begin_accounting("req", settings, Mock(), "uid")
     try:
         await parse_response(_client(parse), "lessons", model=settings.openai_lesson_model)
         assert parse.call_args.kwargs["reasoning"] == {"effort": "low"}
         await parse_response(_client(parse), "vision", model=settings.openai_vision_model)
+        assert parse.call_args.kwargs["reasoning"] == {"effort": "low"}  # gpt-6.1-terra varsayılanı
+    finally:
+        end_accounting(token)
+    token = begin_accounting("req-2", settings, Mock(), "uid")  # istek başına çağrı tavanı: ayrı mantıksal istek
+    try:
+        await parse_response(_client(parse), "interaction", model=settings.openai_interaction_model)
         assert "reasoning" not in parse.call_args.kwargs
     finally:
         end_accounting(token)

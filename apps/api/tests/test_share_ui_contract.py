@@ -36,14 +36,15 @@ def test_public_page_reuses_existing_solution_renderers_and_cta() -> None:
     assert "Sen de soru çöz" in source
 
 
-def test_firebase_hosting_routes_short_share_urls_to_same_project_run_service() -> None:
-    # TA-005: Hosting ve Cloud Run aynı projede olduğundan run.app'e 302 yerine rewrite kullanılır; adres Hosting'de kalır.
+def test_firebase_hosting_routes_short_share_urls_to_interim_run_service() -> None:
+    # RELEASE-MATH-V1 ara düzen: Hosting teacherai-07'de, Cloud Run başka projede (europe-west1). Projeler arası rewrite
+    # çalışmadığı için /s/:id yeni servise 302 ile gider. Tek proje geçişinde rewrite'a dönülür (runbook "Ara düzen").
     firebase = Path("firebase.json").read_text(encoding="utf-8")
 
     assert '"public": "apps/web/out"' in firebase
-    assert '"redirects"' not in firebase
-    assert ".run.app" not in firebase
-    assert '"/api/**"' not in firebase  # API rewrite'tan geçmez (60 sn Hosting sınırı)
+    assert '"rewrites"' not in firebase
+    assert "europe-west1.run.app/s/:id" in firebase and "us-east4" not in firebase
+    assert '"/api/**"' not in firebase  # API Hosting'den geçmez (60 sn Hosting sınırı)
 
 
 def test_share_rewrite_points_to_existing_cloud_run_public_html_route() -> None:
@@ -52,7 +53,7 @@ def test_share_rewrite_points_to_existing_cloud_run_public_html_route() -> None:
     hosting = json.loads(Path("firebase.json").read_text(encoding="utf-8-sig"))["hosting"]
     main = Path("apps/api/app/main.py").read_text(encoding="utf-8")
 
-    assert hosting["rewrites"] == [{"source": "/s/**", "run": {"serviceId": "teacherai-api", "region": "us-east4"}}]
+    assert hosting["redirects"] == [{"source": "/s/:id", "destination": "https://teacherai-api-584518659954.europe-west1.run.app/s/:id", "type": 302}]
     assert '@app.get("/s/{share_id}"' in main
 
 

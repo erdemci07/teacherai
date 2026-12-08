@@ -52,7 +52,7 @@ def test_overridden_price_is_single_tier():
 
 def test_production_accepts_tier_priced_haiku():
     ok = Settings(**PRODUCTION, openai_api_key="k", provider_lesson="anthropic", anthropic_api_key="k",
-                  anthropic_lesson_model="claude-haiku-5-5")
+                  anthropic_lesson_model="claude-haiku-5-5", anthropic_production_enabled=True)
     assert ok.model_for(Operation.LESSONS) == "claude-haiku-5-5"
 
 
@@ -62,17 +62,19 @@ def test_shutdown_warns_within_30_days_and_blocks_after(monkeypatch, caplog):
     assert warn and not block and "25 gün" in warn[0]
     warn, block = model_catalog.shutdown_problems(["gpt-4.1-mini"], date(2027, 1, 15))
     assert block and not warn
+    # RELEASE-MATH-V1: gpt-4.1-mini artık varsayılan değil; açıkça atanınca denetim aynı çalışır.
+    legacy = {"openai_vision_model": "gpt-4.1-mini", "openai_interaction_model": "gpt-4.1-mini"}
     monkeypatch.setattr(settings_module, "_today", lambda: date(2026, 12, 20))
-    Settings(_env_file=None)
+    Settings(_env_file=None, **legacy)
     assert "Model kapanışı yaklaşıyor" in caplog.text
     monkeypatch.setattr(settings_module, "_today", lambda: date(2027, 1, 15))
     with pytest.raises(ValidationError, match="Kapanmış model"):
-        Settings(_env_file=None)
-    Settings(_env_file=None, openai_vision_model="gpt-6-luna", openai_interaction_model="gpt-6-luna")
+        Settings(_env_file=None, **legacy)
+    Settings(_env_file=None)  # varsayılanlar kapanıştan etkilenmez
 
 
-def test_defaults_unchanged_until_measurement():
+def test_release_math_v1_defaults_avoid_shutdown_model():
     settings = Settings(_env_file=None)
-    assert settings.openai_lesson_model == "gpt-5.6-terra"
-    assert settings.openai_interaction_model == "gpt-4.1-mini"
+    assert settings.openai_lesson_model == "gpt-6.1-terra"
+    assert settings.openai_interaction_model == "gpt-6-luna"
     assert settings.pricing_version == "catalog-2026-11-27"

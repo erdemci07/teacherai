@@ -2,17 +2,19 @@ import json
 from pathlib import Path
 
 
-def test_firebase_hosting_rewrites_share_to_same_project_cloud_run() -> None:
-    # TA-005: tek proje. /s/** aynı projedeki Cloud Run servisine rewrite ile gider; paylaşım adresi Hosting'de kalır.
-    # API rewrite'tan geçmez (Hosting 60 sn sınırı), bu yüzden yalnızca /s/** kuralı vardır.
+def test_firebase_hosting_redirects_share_to_interim_cloud_run() -> None:
+    # RELEASE-MATH-V1 ara düzen: arka uç başka projede; projeler arası Cloud Run rewrite'ı çalışmaz, bu yüzden /s/:id
+    # yeni servise 302 ile gider. API Hosting'den geçmez (Hosting 60 sn sınırı). Tek proje geçişinde rewrite'a dönülür.
     config = json.loads(Path("firebase.json").read_text(encoding="utf-8-sig"))
     hosting = config["hosting"]
+    release = json.loads(Path("scripts/deploy-release-math-v1.json").read_text(encoding="utf-8"))
 
     assert hosting["public"] == "apps/web/out"
     assert hosting["cleanUrls"] is True
     assert hosting["trailingSlash"] is False
-    assert hosting.get("redirects") is None
-    assert hosting["rewrites"] == [{"source": "/s/**", "run": {"serviceId": "teacherai-api", "region": "us-east4"}}]
+    assert hosting.get("rewrites") is None
+    assert hosting["redirects"] == [{"source": "/s/:id", "destination": release["share_redirect"] + "/s/:id", "type": 302}]
+    assert release["share_redirect"] == "https://teacherai-api-584518659954.europe-west1.run.app"
     assert config["firestore"] == {"rules": "firestore.rules", "indexes": "firestore.indexes.json"}
 
 
@@ -62,8 +64,10 @@ def test_production_deploy_plan_keeps_safety_gates_and_secret_source() -> None:
 LEGACY = "math-ai" + "-07"
 # Eski proje kimliği yalnızca geçiş belgelerinde, geçmiş faz raporlarında ve açıkça işaretlenmiş geçiş
 # araçlarında (denetim, kopya, eski yönlendirme) geçebilir.
+# RELEASE-MATH-V1: acil sürüm; arka uç eski projede, tek proje geçişi ertelendi. Ara düzen dosyaları açıkça işaretlidir.
 LEGACY_ALLOWED = ("docs/migration/", "docs/phase-reports/", "docs/architecture/adr-ta-005-single-project.md",
-                  "scripts/migration/", "apps/api/tests/test_migration_")
+                  "scripts/migration/", "apps/api/tests/test_migration_", "scripts/deploy-release-math-v1.json",
+                  "docs/releases/RELEASE-MATH-V1.md", "docs/evals/RELEASE-MATH-V1.md", "apps/api/tests/test_release_math_v1")
 
 
 def test_legacy_project_id_only_in_migration_material() -> None:

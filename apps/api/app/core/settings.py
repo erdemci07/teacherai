@@ -13,6 +13,9 @@ from . import model_catalog
 from .operations import DEFAULT_LIMITS, Operation, validate_effort
 
 Price = Annotated[float, Field(ge=0, allow_inf_nan=False)]
+# RELEASE-MATH-V1: varsayılan modelin reasoning düzeyi. Yalnız işlemin modeli bu modelse ve düzey açıkça verilmemişse uygulanır.
+DEFAULT_EFFORTS = {Operation.VISION: ("gpt-6.1-terra", "low"), Operation.LESSONS: ("gpt-6.1-terra", "medium"),
+                   Operation.INTERACTION: ("gpt-6-luna", "low")}
 
 
 class Settings(BaseSettings):
@@ -66,15 +69,17 @@ class Settings(BaseSettings):
         default=None,
         validation_alias=AliasChoices("OPENAI_API_KEY", "TEACHERAI_OPENAI_API_KEY"),
     )
+    # RELEASE-MATH-V1: gpt-4.1-mini 14 Ocak 2027'de kapanır. Vision ve ders gpt-6.1-terra ("görsel akıl yürütme için
+    # hızlı, verimli model"), etkileşim gpt-6-luna (gpt-4.1-mini'nin resmî yerine geçeni). Kaynak: docs/evals/RELEASE-MATH-V1.md
     openai_vision_model: str = Field(
-        default="gpt-4.1-mini",
+        default="gpt-6.1-terra",
         validation_alias=AliasChoices("OPENAI_VISION_MODEL", "TEACHERAI_OPENAI_VISION_MODEL"),
     )
     vision_provider_timeout_seconds: float = Field(45, gt=0, le=180)
-    openai_lesson_model: str = Field(default="gpt-5.6-terra", validation_alias=AliasChoices("OPENAI_LESSON_MODEL", "TEACHERAI_OPENAI_LESSON_MODEL"))
+    openai_lesson_model: str = Field(default="gpt-6.1-terra", validation_alias=AliasChoices("OPENAI_LESSON_MODEL", "TEACHERAI_OPENAI_LESSON_MODEL"))
     lesson_provider_timeout_seconds: float = Field(60, gt=0, le=180)
     lesson_context_max_bytes: int = Field(default=24_000, validation_alias=AliasChoices("LESSON_CONTEXT_MAX_BYTES", "TEACHERAI_LESSON_CONTEXT_MAX_BYTES"))
-    openai_interaction_model: str = Field(default="gpt-4.1-mini", validation_alias=AliasChoices("OPENAI_INTERACTION_MODEL", "TEACHERAI_OPENAI_INTERACTION_MODEL"))
+    openai_interaction_model: str = Field(default="gpt-6-luna", validation_alias=AliasChoices("OPENAI_INTERACTION_MODEL", "TEACHERAI_OPENAI_INTERACTION_MODEL"))
     interaction_provider_timeout_seconds: float = Field(60, gt=0, le=180)
     # TA-005: tek Firebase projesi. Varsayılan proje yoktur; production'da ikisi zorunlu ve eşittir.
     firebase_project_id: str | None = None
@@ -108,6 +113,8 @@ class Settings(BaseSettings):
     max_json_bytes: int = Field(750000, ge=1024, le=8000000)
     max_output_tokens: int | None = Field(None, ge=128, le=32000)
     max_output_tokens_by_operation: dict[Operation, Annotated[int, Field(ge=128, le=32000, strict=True)]] = Field(default_factory=dict)
+    # RELEASE-MATH-V1: Vision low (mobil bekleme), ders medium, etkileşim low. Bir işlem verilirse yalnız o işlem
+    # değişir; diğerleri bu varsayılanlarda kalır.
     reasoning_effort_by_operation: dict[Operation, str] = Field(default_factory=dict)
 
     @model_validator(mode="after")
@@ -130,6 +137,14 @@ class Settings(BaseSettings):
         for op, effort in self.reasoning_effort_by_operation.items():
             validate_effort(self.model_for(op), effort)
         return self
+
+    def effort_for(self, operation: Operation, model: str | None) -> str | None:
+        """Açık ayar; yoksa işlemin varsayılan modeli çağrılıyorsa onun varsayılan düzeyi (RELEASE-MATH-V1)."""
+        operation = Operation(operation)
+        if operation in self.reasoning_effort_by_operation:
+            return self.reasoning_effort_by_operation[operation]
+        default_model, effort = DEFAULT_EFFORTS[operation]
+        return effort if model == default_model else None
 
     def provider_call_budget(self, activity: str) -> int | None:
         """Kabul edilen HTTP işleminin en çok kaç gerçek sağlayıcı çağrısı yapabileceği."""
@@ -162,6 +177,9 @@ class Settings(BaseSettings):
     # sonra gönderilebilir (ADR TA-005B §6). Bayrak yoksa Vision Anthropic'e atanamaz; bayrak tek başına
     # Vision'ı Anthropic'e taşımaz (TEACHERAI_PROVIDER_VISION ayrıca gerekir). Yetenek ve izin ayrı koşullardır.
     allow_student_images_to_anthropic: bool = False
+    # RELEASE-MATH-V1 §3.2: production'da Anthropic'e atanmış işlem varsa uygulama başlamaz (Anthropic bakiyesi yok).
+    # Açmak proje sahibinin kararıdır.
+    anthropic_production_enabled: bool = False
 
     def provider_for(self, operation: Operation) -> str:
         return {Operation.VISION: self.provider_vision, Operation.LESSONS: self.provider_lesson,
@@ -208,6 +226,10 @@ class Settings(BaseSettings):
                                  and model_catalog.supports(model, op) is not True})
             if unverified:
                 raise ValueError(f"İşlem desteği katalogda doğrulanmamış model production'da kullanılamaz: {', '.join(unverified)}.")
+            anthropic = sorted(str(op) for op in Operation if self.provider_for(op) == "anthropic")
+            if anthropic and not self.anthropic_production_enabled:
+                raise ValueError(f"Production'da Anthropic kapalı: {', '.join(anthropic)} işlemi anthropic'e atanmış "
+                                 "(TEACHERAI_ANTHROPIC_PRODUCTION_ENABLED=false).")
         catalog_prices = model_catalog.prices()
         self.model_price_tiers = {model: steps for model, steps in self.model_price_tiers.items()
                                   if model in self.model_prices

@@ -4,6 +4,7 @@
 çalıştırıcıyla çağrılır; böylece sıra Linux CI'da birim testiyle sınanır.
 
     python -m scripts.deploy_plan --mode bootstrap|update [--region R]            # yalnız plan (varsayılan)
+    python -m scripts.deploy_plan --profile scripts/deploy-release-math-v1.json --mode bootstrap   # ara düzen
     python -m scripts.deploy_plan --mode update --region R --execute [--publish-hosting]
 
 - Varsayılan ``--plan-only``: hiçbir dış komut çalışmaz, sıralı plan yazdırılır.
@@ -22,6 +23,9 @@ TA-005C:
   isteğe bağlı alanlar) ve ``--execute``'ta değişiklikten önce ``firebase apps:list``/``apps:sdkconfig``
   ile hedef uygulamanın gerçek SDK yapılandırmasıyla alan alan karşılaştırma. Plan kipinde yalnız
   çevrimdışı denetim yapılır ve bu açıkça yazılır. Hiçbir değer yazdırılmaz.
+- **RELEASE-MATH-V1 profili.** ``--profile`` başka bir yapılandırma dosyası seçer. Ara düzende arka uç bir projede,
+  Hosting başka projededir (``hosting_project``). Projeler arası Cloud Run rewrite'ı çalışmadığı için ``/s/**`` yerine
+  ``share_redirect`` servisine 302 yönlendirmesi denetlenir. ``managed_env`` her dağıtımda yazılan ek değişkenlerdir.
 - **Tutarlılık.** Cloud Run bölgesi, Hosting rewrite'ları, ``.firebaserc`` ve ``cloudbuild.api.yaml``
   image yolu aynı proje/bölge/depoyu göstermelidir.
 """
@@ -107,6 +111,15 @@ class Config:
     region_decision: str = ""
     runtime_env_policy: dict = field(default_factory=dict)
     firebase_web: dict = field(default_factory=dict)
+    profile: str = "production"
+    profile_note: str = ""
+    hosting_project: str | None = None  # RELEASE-MATH-V1: Hosting başka projede olabilir
+    share_redirect: str | None = None  # /s/:id → bu servis tabanına 302 (projeler arası)
+    managed_env: dict = field(default_factory=dict)
+
+    @property
+    def hosting(self):
+        return self.hosting_project or self.project_id
 
     @property
     def runtime_sa(self):
@@ -117,8 +130,8 @@ class Config:
         return f"{self.region}-docker.pkg.dev/{self.project_id}/{self.repository}/{self.service}"
 
 
-def load_config(root=ROOT, region=None):
-    data = json.loads((Path(root) / CONFIG).read_text(encoding="utf-8"))
+def load_config(root=ROOT, region=None, profile=CONFIG):
+    data = json.loads((Path(root) / profile).read_text(encoding="utf-8"))
     data["region"] = region or data.get("region")
     return Config(**data)
 
@@ -271,6 +284,13 @@ def _json_result(out):
 
 def check_rewrite(root, cfg):
     hosting = json.loads((Path(root) / "firebase.json").read_text(encoding="utf-8-sig"))["hosting"]
+    if cfg.share_redirect:  # RELEASE-MATH-V1: projeler arası; rewrite yerine 302
+        wanted = {"source": "/s/:id", "destination": f"{cfg.share_redirect}/s/:id", "type": 302}
+        if wanted not in (hosting.get("redirects") or []):
+            raise DeployError(f"firebase.json /s/:id yönlendirmesi {cfg.share_redirect} servisine 302 değil.")
+        if any(rule.get("run") for rule in hosting.get("rewrites", [])):
+            raise DeployError("firebase.json başka projedeki Cloud Run'a rewrite içeriyor; projeler arası çalışmaz.")
+        return
     rules = [rule for rule in hosting.get("rewrites", []) if rule.get("source") == "/s/**"]
     run = rules[0].get("run", {}) if rules else {}
     if run.get("serviceId") != cfg.service or run.get("region") != cfg.region:
@@ -284,8 +304,8 @@ def check_rewrite(root, cfg):
 def check_consistency(root, cfg):
     """TA-005C: proje, bölge ve Artifact Registry yolu dağıtım dosyalarında aynı olmalı (değişiklikten önce)."""
     firebaserc = json.loads((Path(root) / ".firebaserc").read_text(encoding="utf-8-sig"))
-    if (firebaserc.get("projects") or {}).get("default") != cfg.project_id:
-        raise DeployError(f".firebaserc varsayılan projesi {cfg.project_id} değil.")
+    if (firebaserc.get("projects") or {}).get("default") != cfg.hosting:
+        raise DeployError(f".firebaserc varsayılan projesi {cfg.hosting} değil.")
     build = (Path(root) / "cloudbuild.api.yaml").read_text(encoding="utf-8")
     image = f"${{_REGION}}-docker.pkg.dev/$PROJECT_ID/{cfg.repository}/{cfg.service}:${{_TAG}}"
     if build.count(image) < 2:  # build adımı ve images listesi
@@ -313,11 +333,12 @@ def reconcile_runtime(cfg, current_env, current_secrets, drop=frozenset()):
     preserve, preserve_secrets = set(policy.get("preserve_env") or ()), set(policy.get("preserve_secrets") or ())
     prohibited = set(policy.get("prohibited_env") or ())
     managed = {"TEACHERAI_ENVIRONMENT": "production", "TEACHERAI_FIREBASE_ENABLED": "true",
-               "TEACHERAI_FIREBASE_PROJECT_ID": cfg.project_id, "TEACHERAI_FIREBASE_AUTH_PROJECT_ID": cfg.project_id}
+               "TEACHERAI_FIREBASE_PROJECT_ID": cfg.project_id, "TEACHERAI_FIREBASE_AUTH_PROJECT_ID": cfg.project_id,
+               **cfg.managed_env}
     report = {"managed": sorted(managed), "preserved": [], "dropped": [], "managed_changed": []}
     blocked = sorted(name for name in current_env if name in prohibited and name not in drop)
     unknown = sorted(name for name in current_env
-                     if name not in preserve | prohibited | set(MANAGED_ENV) and name not in drop)
+                     if name not in preserve | prohibited | set(MANAGED_ENV) | set(cfg.managed_env) and name not in drop)
     unknown_secrets = sorted(name for name in current_secrets
                              if name not in preserve_secrets | {cfg.secret["env"]} and name not in drop)
     if blocked:
@@ -394,12 +415,13 @@ def deploy_args(ctx):
         env = env_flag(ctx.state["env"])
         secrets = ",".join(f"{name}={ref}" for name, ref in ctx.state["secrets"].items())
     else:  # plan kipi: yalnız yönetilen değişkenler gösterilir; Update'te korunan ayarlar ayrıca okunur
-        env = ",".join([
+        base = [
             "TEACHERAI_ENVIRONMENT=production",
             "TEACHERAI_FIREBASE_ENABLED=true",
             f"TEACHERAI_FIREBASE_PROJECT_ID={cfg.project_id}",
             f"TEACHERAI_FIREBASE_AUTH_PROJECT_ID={cfg.project_id}",
-        ])
+        ]
+        env = env_flag(dict(item.split("=", 1) for item in base) | cfg.managed_env)
         secrets = f"{cfg.secret['env']}={cfg.secret['name']}:{cfg.secret['version']}"
     args = ["run", "deploy", cfg.service, "--image", ctx.state.get("image", f"{cfg.image}@<digest>"),
             "--region", cfg.region, "--platform", "managed", "--port", "8000",
@@ -447,6 +469,10 @@ def step_health(ctx, attempts=30):
 
 
 def step_url(ctx):
+    if ctx.cfg.share_redirect:  # 302 hedefi (belirlenimci URL) gerçekten bu servis olmalı
+        code, body = ctx.http(f"{ctx.cfg.share_redirect}/api/v1/health")
+        if not (code == 200 and isinstance(body, dict) and body.get("success")):
+            raise DeployError(f"share_redirect ({ctx.cfg.share_redirect}) bu servise ulaşmıyor; Hosting yönlendirmesi kırık olur.")
     ctx.state["api_base"] = f"{ctx.state['url']}/api/v1"
 
 
@@ -457,6 +483,8 @@ def step_web_config(ctx):
 
 
 def step_web_build(ctx):
+    if os.environ.get("NEXT_PUBLIC_E2E_AUTH"):  # RELEASE-MATH-V1: sahte oturum yalnız Playwright derlemesindedir
+        raise DeployError("NEXT_PUBLIC_E2E_AUTH tanımlı; test derlemesi yayımlanmaz.")
     for name in ("out", ".next"):
         shutil.rmtree(ctx.root / "apps/web" / name, ignore_errors=True)
     ctx.call(["npm", "run", "build:web"], "web build", env={**os.environ, "NEXT_PUBLIC_API_BASE_URL": ctx.state["api_base"]})
@@ -470,7 +498,7 @@ def step_rewrite(ctx):
 
 def step_hosting(ctx):
     if ctx.publish_hosting:
-        ctx.call(["firebase", "deploy", "--only", "hosting", "--project", ctx.cfg.project_id], "Hosting yayını")
+        ctx.call(["firebase", "deploy", "--only", "hosting", "--project", ctx.cfg.hosting], "Hosting yayını")
 
 
 STEPS = (
@@ -486,14 +514,15 @@ STEPS = (
     ("API URL'si", step_url),
     ("Web Firebase yapılandırması", step_web_config),
     ("Web build (NEXT_PUBLIC_API_BASE_URL = Cloud Run URL/api/v1)", step_web_build),
-    ("firebase.json /s/** rewrite tutarlılığı (servis ve bölge)", step_rewrite),
+    ("firebase.json /s/** rewrite veya 302 yönlendirme tutarlılığı (servis ve bölge)", step_rewrite),
     ("Hosting yayını (yalnız --publish-hosting)", step_hosting),
 )
 
 
 def plan_lines(ctx):
     cfg = ctx.cfg
-    lines = [f"Mod: {ctx.mode}  Proje: {cfg.project_id}  Bölge: {cfg.region or '<K2 kararı yok>'}  Servis: {cfg.service}"]
+    lines = [(f"Mod: {ctx.mode}  Profil: {cfg.profile}  Proje: {cfg.project_id}  Hosting: {cfg.hosting}  "
+              f"Bölge: {cfg.region or '<K2 kararı yok>'}  Servis: {cfg.service}")]
     if not cfg.region:
         lines.append(f"UYARI: {cfg.region_decision}")
     for number, (title, _) in enumerate(STEPS, 1):
@@ -512,7 +541,7 @@ def plan_lines(ctx):
     except DeployError as error:
         lines.append(f"    Firebase web yapılandırması (çevrimdışı): {error}")
     if not ctx.publish_hosting:
-        lines.append("    Hosting yayımlanmayacak; sonra: firebase deploy --only hosting --project " + cfg.project_id)
+        lines.append("    Hosting yayımlanmayacak; sonra: firebase deploy --only hosting --project " + cfg.hosting)
     return lines
 
 
@@ -529,6 +558,7 @@ def main(argv=None, runner: Runner | None = None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--mode", required=True, choices=["bootstrap", "update"])
     parser.add_argument("--region")
+    parser.add_argument("--profile", default=CONFIG, help="yapılandırma dosyası (varsayılan: scripts/deploy-production.json)")
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--plan-only", action="store_true", help="varsayılan: yalnız planı yazdır")
     group.add_argument("--execute", action="store_true")
@@ -536,7 +566,7 @@ def main(argv=None, runner: Runner | None = None):
     parser.add_argument("--drop-env", action="append", default=[], metavar="AD",
                         help="Update: çalışan servisten bu ortam değişkenini veya secret referansını açıkça kaldır")
     args = parser.parse_args(argv)
-    ctx = Context(load_config(ROOT, args.region), args.mode, ROOT, runner or system_runner,
+    ctx = Context(load_config(ROOT, args.region, args.profile), args.mode, ROOT, runner or system_runner,
                   publish_hosting=args.publish_hosting, drop_env=frozenset(args.drop_env))
     if not args.execute:
         print("\n".join(plan_lines(ctx)))

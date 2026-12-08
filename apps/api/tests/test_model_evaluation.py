@@ -82,7 +82,9 @@ def test_unsupported_reasoning_effort_is_rejected_before_any_call(tmp_path):
     assert not any(tmp_path.iterdir())
 
 
-PRICES = Settings(pricing_version="fixture", model_prices={"gpt-4.1-mini": (1, 0.5, 4), "gpt-6-luna": (2, 1, 8)})
+# Fikstür fiyatları yalnız bu iki modeli kapsar; mevcut model (incumbent) açıkça gpt-4.1-mini verilir.
+PRICES = Settings(pricing_version="fixture", model_prices={"gpt-4.1-mini": (1, 0.5, 4), "gpt-6-luna": (2, 1, 8)},
+                  openai_vision_model="gpt-4.1-mini", openai_interaction_model="gpt-4.1-mini")
 
 
 def test_budget_estimate_over_limit_never_starts(tmp_path, monkeypatch):
@@ -134,10 +136,10 @@ def test_answer_leak_detection_is_deterministic():
     assert not evaluate_models.leaks("14 ile çarp.", ["4"])
 
 
-def test_production_model_defaults_are_unchanged():
+def test_production_model_defaults_are_release_math_v1():
     settings = Settings()
     assert (settings.openai_vision_model, settings.openai_lesson_model, settings.openai_interaction_model) == (
-        "gpt-4.1-mini", "gpt-5.6-terra", "gpt-4.1-mini")
+        "gpt-6.1-terra", "gpt-6.1-terra", "gpt-6-luna")
     if shutil.which("git"):
         diff = subprocess.run(["git", "diff", "a3b9d05f1526777172751f672f1c0c07475401b1", "--", ".env.example", "docker-compose.yml"],
                               capture_output=True, text=True, encoding="utf-8", check=False).stdout

@@ -202,7 +202,7 @@ async def invoke(adapter: ProviderAdapter, request: ProviderRequest, *, validate
                 unpriced_calls=scope.unpriced_calls)
         raise ProviderCallBudgetExhausted
     limit = settings.max_output_tokens_by_operation[operation]
-    effort = settings.reasoning_effort_by_operation.get(operation)
+    effort = settings.effort_for(operation, request.model)
     if effort:
         validate_effort(request.model, effort)
     request = ProviderRequest(operation, request.model, request.user, request.system, request.schema,
