@@ -5,7 +5,7 @@ from apps.api.app.features.account.guard import (
     AccountDeletionInProgress,
     deletion_started,
 )
-from apps.api.app.features.auth.dependencies import require_solve_user, require_user
+from apps.api.app.features.auth.dependencies import require_user
 from apps.api.app.features.auth.schemas import AuthenticatedUser
 from fastapi import Depends, Header, HTTPException, Request
 from starlette.concurrency import run_in_threadpool
@@ -14,11 +14,9 @@ from .gateway import begin_accounting, end_accounting
 
 
 def admitted(operation: str):
-    user_dependency = require_solve_user if operation in {"analyze", "generate"} else require_user
-
     async def dependency(
         request: Request,
-        user: Annotated[AuthenticatedUser, Depends(user_dependency)],
+        user: Annotated[AuthenticatedUser, Depends(require_user)],
         idempotency_key: Annotated[str | None, Header(max_length=128)] = None,
     ):
         container = request.app.state.container

@@ -30,15 +30,11 @@ def _require_user(
     request: Request,
     authorization: str | None,
     container: Container,
-    *,
-    allow_anonymous: bool,
 ) -> AuthenticatedUser:
     if hasattr(request.state, "authenticated_user"):
         user = request.state.authenticated_user
     else:
         user = _user(authorization, container, True)
-    if user.is_anonymous and not allow_anonymous:
-        raise HTTPException(403, "Registered account required.")
     mode = container.settings.app_check_mode
     if mode != "off":
         from firebase_admin import app_check
@@ -68,7 +64,7 @@ def require_user(
     authorization: Annotated[str | None, Header()] = None,
     container: Container = Depends(get_container),
 ) -> AuthenticatedUser:
-    return _require_user(request, authorization, container, allow_anonymous=False)
+    return _require_user(request, authorization, container)
 
 
 def require_solve_user(
@@ -76,7 +72,18 @@ def require_solve_user(
     authorization: Annotated[str | None, Header()] = None,
     container: Container = Depends(get_container),
 ) -> AuthenticatedUser:
-    return _require_user(request, authorization, container, allow_anonymous=True)
+    return _require_user(request, authorization, container)
+
+
+def require_registered_user(
+    request: Request,
+    authorization: Annotated[str | None, Header()] = None,
+    container: Container = Depends(get_container),
+) -> AuthenticatedUser:
+    user = _require_user(request, authorization, container)
+    if user.is_anonymous:
+        raise HTTPException(403, "Registered account required.")
+    return user
 
 
 def optional_user(

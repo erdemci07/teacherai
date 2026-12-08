@@ -6,7 +6,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict, Field
 from starlette.concurrency import run_in_threadpool
 
-from apps.api.app.features.auth.dependencies import require_user
+from apps.api.app.features.auth.dependencies import require_registered_user
 from apps.api.app.features.auth.schemas import AuthenticatedUser
 
 from .service import AccountDeletionService
@@ -19,7 +19,7 @@ def get_account_deletion(request: Request) -> AccountDeletionService:
 
 
 Service = Annotated[AccountDeletionService, Depends(get_account_deletion)]
-User = Annotated[AuthenticatedUser, Depends(require_user)]
+User = Annotated[AuthenticatedUser, Depends(require_registered_user)]
 
 
 class DeletionRequest(BaseModel):

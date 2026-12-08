@@ -55,7 +55,7 @@ def test_post_requires_auth_before_reading_body(route):
         )
 
 
-def test_anonymous_account_can_only_use_the_solve_flow():
+def test_anonymous_account_can_use_app_features_but_not_delete_account():
     app = create_app()
     authenticated_client(app)
     client = TestClient(app, headers={"Authorization": "Bearer guest-a"})
@@ -64,8 +64,17 @@ def test_anonymous_account_can_only_use_the_solve_flow():
     assert analyze.status_code == 400 and analyze.json()["error"] == "image_required"
     generate = client.post(PREFIX + "/lessons/generate", json={"analysis_id": "missing"})
     assert generate.status_code == 404
-    assert client.get(PREFIX + "/students/me/history").status_code == 403
-    assert client.post(PREFIX + "/students/me/profile", json={}).status_code == 403
+    assert client.get(PREFIX + "/students/me/history").status_code == 200
+    assert client.get(PREFIX + "/students/me/memory").status_code == 200
+    assert client.get(PREFIX + "/students/me/dashboard").status_code == 200
+    assert client.delete(PREFIX + "/students/me/memory").status_code == 204
+    profile = client.put(
+        PREFIX + "/students/me/profile",
+        json={"display_name": "Misafir", "grade": 8},
+    )
+    assert profile.status_code == 200 and profile.json()["data"]["student_id"] == "guest-a"
+    deletion = client.post(PREFIX + "/account/deletion", json={"confirm": True})
+    assert deletion.status_code == 403
 
 
 def test_admission_quotas_and_duplicate_key():

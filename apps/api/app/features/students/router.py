@@ -21,6 +21,6 @@ def history(user:User,service:Service):return ApiResponse(data=service.history(u
 @router.get("/memory",response_model=ApiResponse[StudentMemory])
 def memory(user:User,service:Service):return ApiResponse(data=service.memory_summary(user))
 @router.delete("/memory",status_code=status.HTTP_204_NO_CONTENT)
-def reset_memory(user:User,service:Service):service.reset(user);return Response(status_code=204)
+def reset_memory(user:Active,service:Service):service.reset(user);return Response(status_code=204)
 @router.get("/dashboard",response_model=ApiResponse[DashboardSummary])
 def dashboard(user:User,service:Service):return ApiResponse(data=service.dashboard(user))
