@@ -436,7 +436,20 @@ def deploy_args(ctx):
 
 
 def step_deploy(ctx):
-    ctx.call(deploy_args(ctx), "Cloud Run dağıtımı")
+    """Ortam değişkenleri komut satırında değil geçici bir YAML dosyasıyla verilir (``--env-vars-file``). Windows'ta
+    gcloud bir .cmd dosyasıdır; cmd.exe ``|``, ``^``, ``&`` ve tırnakları yorumlar ve ``--set-env-vars ^|^…`` değerini
+    bölüyordu (RELEASE-MATH-V1 ilk dağıtım denemesi). JSON nesnesi geçerli YAML'dır; değerler her zaman dizedir."""
+    import tempfile
+
+    env = {name: str(value) for name, value in ctx.state["env"].items()}
+    args = deploy_args(ctx)
+    index = args.index("--set-env-vars")
+    with tempfile.TemporaryDirectory() as folder:
+        path = Path(folder) / "cloud-run-env.yaml"
+        path.write_text(json.dumps(env, ensure_ascii=False, indent=1), encoding="utf-8")
+        args[index:index + 2] = ["--env-vars-file", str(path)]
+        ctx.state["deploy_env"] = env
+        ctx.call(args, "Cloud Run dağıtımı")
 
 
 def describe(ctx):

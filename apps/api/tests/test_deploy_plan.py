@@ -120,9 +120,11 @@ def test_bootstrap_sequence_deploys_digest_before_web_build(tmp_path):
     assert "--allow-unauthenticated" in deploy
     assert deploy[deploy.index("--region") + 1] == REGION and deploy[deploy.index("--max-instances") + 1] == "20"
     assert deploy[deploy.index("--service-account") + 1] == "teacherai-api-runtime@teacherai-07.iam.gserviceaccount.com"
-    env = deploy[deploy.index("--set-env-vars") + 1]
-    assert "TEACHERAI_ENVIRONMENT=production" in env and "TEACHERAI_FIREBASE_ENABLED=true" in env
-    assert "TEACHERAI_FIREBASE_PROJECT_ID=teacherai-07" in env and "TEACHERAI_FIREBASE_AUTH_PROJECT_ID=teacherai-07" in env
+    # RELEASE-MATH-V1: ortam komut satırında değil dosyayla verilir (Windows cmd.exe | ^ & değerleri bölüyordu).
+    assert "--set-env-vars" not in deploy and "--env-vars-file" in deploy
+    env = state["deploy_env"]
+    assert env["TEACHERAI_ENVIRONMENT"] == "production" and env["TEACHERAI_FIREBASE_ENABLED"] == "true"
+    assert env["TEACHERAI_FIREBASE_PROJECT_ID"] == "teacherai-07" and env["TEACHERAI_FIREBASE_AUTH_PROJECT_ID"] == "teacherai-07"
     assert deploy[deploy.index("--set-secrets") + 1] == "OPENAI_API_KEY=openai-api-key:latest"
     build = next(c for c in runner.calls if c[1:3] == ["builds", "submit"])
     assert f"--substitutions=_REGION={REGION},_TAG={SHA[:12]}" in build
@@ -339,9 +341,8 @@ def test_update_preserves_approved_runtime_configuration_and_secret_refs(tmp_pat
     ctx, runner = context(make_root(tmp_path), mode="update", exists=True, service_env=RUNNING)
     state = dp.execute(ctx, log=lambda m: None)
     deploy = next(c for c in runner.calls if c[1:3] == ["run", "deploy"])
-    flag = deploy[deploy.index("--set-env-vars") + 1]
-    assert flag.startswith("^|^")  # değerde virgül olduğu için ayraç değişti; değer bölünmez
-    pairs = dict(item.split("=", 1) for item in flag[3:].split("|"))
+    assert "--set-env-vars" not in deploy and "--env-vars-file" in deploy  # virgüllü/JSON değer bölünmez
+    pairs = state["deploy_env"]
     assert pairs["TEACHERAI_MAINTENANCE_MODE"] == "read_only" and pairs["TEACHERAI_APP_CHECK_MODE"] == "monitor"
     assert pairs["TEACHERAI_OPENAI_LESSON_MODEL"] == "gpt-5.6-terra" and pairs["TEACHERAI_MATHAI_MAX_PROCESSES"] == "2"
     assert json.loads(pairs["TEACHERAI_OPERATION_LIMITS"]) == {"analyze": 20, "generate": 20}
@@ -371,9 +372,9 @@ def test_explicit_drop_removes_only_the_named_setting(tmp_path):
     ctx, runner = context(make_root(tmp_path), mode="update", exists=True, service_env=env,
                           drop={"TEACHERAI_SURPRISE", "TEACHERAI_APP_CHECK_MODE"})
     state = dp.execute(ctx, log=lambda m: None)
-    text = " ".join(next(c for c in runner.calls if c[1:3] == ["run", "deploy"]))
-    assert "TEACHERAI_SURPRISE" not in text and "TEACHERAI_APP_CHECK_MODE" not in text
-    assert "TEACHERAI_MAINTENANCE_MODE=read_only" in text
+    env = state["deploy_env"]  # RELEASE-MATH-V1: ortam --env-vars-file ile verilir
+    assert "TEACHERAI_SURPRISE" not in env and "TEACHERAI_APP_CHECK_MODE" not in env
+    assert env["TEACHERAI_MAINTENANCE_MODE"] == "read_only"
     assert sorted(state["runtime_report"]["dropped"]) == ["TEACHERAI_APP_CHECK_MODE", "TEACHERAI_SURPRISE"]
 
 
