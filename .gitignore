@@ -23,3 +23,7 @@ eval-results/
 # TA-005: yerel değerlendirme görselleri ve ham koşu çıktıları
 evals/local/
 evals/runs/
+
+# RELEASE-MATH-V1: Playwright çıktıları
+test-results/
+playwright-report/

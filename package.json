@@ -15,9 +15,12 @@
     "dev:web": "npm run dev --workspace @teacherai/web",
     "build:web": "npm run build --workspace @teacherai/web",
     "typecheck": "tsc --noEmit && npm run typecheck --workspace @teacherai/web",
-    "test": "tsc --outDir dist && node --test dist/tests/*.test.js"
+    "test": "tsc --outDir dist && node --test dist/tests/*.test.js",
+    "e2e:build": "node e2e/build.mjs",
+    "test:e2e": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.2",
     "concurrently": "^9.2.1"
   },
   "overrides": {

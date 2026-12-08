@@ -1,0 +1,1573 @@
+{
+ "analysis": {
+  "answer_choices": [
+   "A) 2",
+   "B) 3",
+   "C) 4",
+   "D) 5"
+  ],
+  "confidence": 0.95,
+  "debug": null,
+  "difficulty": "easy",
+  "exam_context": null,
+  "image_status": "valid_math_question",
+  "integrity": {
+   "checks": [
+    {
+     "code": "clean",
+     "element": null,
+     "impact": "noncritical"
+    }
+   ],
+   "choices": [
+    {
+     "canonical": "2",
+     "content": "2",
+     "id": "choice_1",
+     "kind": "number",
+     "label": "A",
+     "label_origin": "printed",
+     "latex": "2",
+     "order": 0,
+     "statement_refs": []
+    },
+    {
+     "canonical": "3",
+     "content": "3",
+     "id": "choice_2",
+     "kind": "number",
+     "label": "B",
+     "label_origin": "printed",
+     "latex": "3",
+     "order": 1,
+     "statement_refs": []
+    },
+    {
+     "canonical": "4",
+     "content": "4",
+     "id": "choice_3",
+     "kind": "number",
+     "label": "C",
+     "label_origin": "printed",
+     "latex": "4",
+     "order": 2,
+     "statement_refs": []
+    },
+    {
+     "canonical": "5",
+     "content": "5",
+     "id": "choice_4",
+     "kind": "number",
+     "label": "D",
+     "label_origin": "printed",
+     "latex": "5",
+     "order": 3,
+     "statement_refs": []
+    }
+   ],
+   "clarifications": [],
+   "corrections": [],
+   "decision": "ready",
+   "expressions": [
+    {
+     "canonical": "3 * x + 7 = 19",
+     "id": "expr_1",
+     "index": 0,
+     "latex": "3 x + 7 = 19",
+     "normalizations": [],
+     "reason": null,
+     "role": "given",
+     "source": "3x + 7 = 19",
+     "status": "parsed"
+    }
+   ],
+   "image": [],
+   "intent": {
+    "answer_strategy": "solve_first_hidden",
+    "choice_dependent": false,
+    "kind": "find_variable",
+    "markers": [],
+    "statement_labels": []
+   },
+   "recheck_limit": 0,
+   "rechecks_used": 0,
+   "recovery": "none",
+   "revision": 1,
+   "revision_origin": "vision",
+   "schema_version": "1.0.0",
+   "subject": "mathematics",
+   "subject_origin": "canonical_label",
+   "uncertainties": []
+  },
+  "is_valid_question": true,
+  "language": "tr",
+  "mathematical_expressions": [
+   "3x + 7 = 19"
+  ],
+  "model": "fixture",
+  "normalized_preview_url": null,
+  "ocr_uncertainties": [],
+  "processing_time_ms": 1,
+  "provider": "fixture",
+  "question_text": "3x + 7 = 19 denkleminde x kaçtır?",
+  "question_type": "multiple_choice",
+  "rejection_reason": null,
+  "request_id": "e2e_analysis",
+  "revision": 1,
+  "source": {
+   "question_count": 1,
+   "regions": [],
+   "statements": [],
+   "target_question_clear": true,
+   "uncertainties": []
+  },
+  "subject": "Matematik",
+  "subtopic": null,
+  "topic": "Denklemler",
+  "visual_elements": {
+   "description": null,
+   "has_diagram": false,
+   "has_geometry_figure": false,
+   "has_graph": false,
+   "has_table": false,
+   "relationships": [],
+   "relevant_visual_facts": [],
+   "visual_relevance": "none"
+  }
+ },
+ "interactions": {
+  "alternative": {
+   "action": "alternative",
+   "board": {
+    "board_id": "board_e2e_3",
+    "elements": [
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_1",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Denklemler",
+      "type": "title"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_2",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Ne arıyoruz? x",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_3",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "3x + 7 = 19",
+      "type": "known_values"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_4",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Eşitliğin iki tarafına aynı işlem uygulanır.",
+      "type": "rule"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_5",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": "Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar. Örneğin $$\\frac{3x+7}{2}-\\frac{x-1}{3}+\\frac{5x+17}{6}-\\frac{2x+11}{12}+\\frac{7x-5}{24}$$ gibi uzun bir ifade de aynı kuralla sadeleşir.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_6",
+      "intervals": null,
+      "latex": "3x = 12",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_7",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_8",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": "Benzer terimleri toplayınca uzun satır kısalır: $$3x+7+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6=19+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6$$. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_9",
+      "intervals": null,
+      "latex": "3x = 12",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_10",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_11",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": "İki tarafı 3'e bölüyoruz. İç içe kök hatırlatması: $\\sqrt{2+\\sqrt{2+\\sqrt{2+\\sqrt{4}}}} = 2$ olur. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_12",
+      "intervals": null,
+      "latex": "x = 4",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_13",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_14",
+      "intervals": null,
+      "latex": null,
+      "mark": "cross",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "7'yi karşıya geçirirken işaretini unutmak. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "warning"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_15",
+      "intervals": null,
+      "latex": "x = 4",
+      "mark": "check",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "C) 4",
+      "type": "final_answer"
+     }
+    ],
+    "lesson_plan_id": "e2e_lesson",
+    "schema_version": "1.0.0",
+    "title": "Başka bir yol"
+   },
+   "event": {
+    "action": "alternative",
+    "attempt_count": null,
+    "correctness": null,
+    "difficulty": "easy",
+    "event": "alternative_method_requested",
+    "event_id": "e2e_alternative",
+    "explanation_mode": null,
+    "lesson_id": "e2e_lesson",
+    "mistake_type": null,
+    "occurred_at": "2026-12-08T00:00:00Z",
+    "skill": "linear_equation",
+    "student_id": null,
+    "subtopic": null,
+    "topic": "Denklemler"
+   },
+   "interaction_id": "e2e_alternative",
+   "message": "Deneme yanılma ile şıkları denklemde yerine koyalım. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar. $$3x+7+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6=19+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6$$",
+   "next_hint_level": null,
+   "practice": null,
+   "verification_status": null
+  },
+  "hint": {
+   "action": "hint",
+   "board": {
+    "board_id": "board_e2e_4",
+    "elements": [
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_1",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Denklemler",
+      "type": "title"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_2",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Ne arıyoruz? x",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_3",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "3x + 7 = 19",
+      "type": "known_values"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_4",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Eşitliğin iki tarafına aynı işlem uygulanır.",
+      "type": "rule"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_5",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": "Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar. Örneğin $$\\frac{3x+7}{2}-\\frac{x-1}{3}+\\frac{5x+17}{6}-\\frac{2x+11}{12}+\\frac{7x-5}{24}$$ gibi uzun bir ifade de aynı kuralla sadeleşir.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_6",
+      "intervals": null,
+      "latex": "3x = 12",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_7",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_8",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": "Benzer terimleri toplayınca uzun satır kısalır: $$3x+7+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6=19+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6$$. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_9",
+      "intervals": null,
+      "latex": "3x = 12",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_10",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_11",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": "İki tarafı 3'e bölüyoruz. İç içe kök hatırlatması: $\\sqrt{2+\\sqrt{2+\\sqrt{2+\\sqrt{4}}}} = 2$ olur. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_12",
+      "intervals": null,
+      "latex": "x = 4",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_13",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_14",
+      "intervals": null,
+      "latex": null,
+      "mark": "cross",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "7'yi karşıya geçirirken işaretini unutmak. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "warning"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_15",
+      "intervals": null,
+      "latex": "x = 4",
+      "mark": "check",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "C) 4",
+      "type": "final_answer"
+     }
+    ],
+    "lesson_plan_id": "e2e_lesson",
+    "schema_version": "1.0.0",
+    "title": "İpucu"
+   },
+   "event": {
+    "action": "hint",
+    "attempt_count": null,
+    "correctness": null,
+    "difficulty": "easy",
+    "event": "hint_requested",
+    "event_id": "e2e_hint",
+    "explanation_mode": null,
+    "lesson_id": "e2e_lesson",
+    "mistake_type": null,
+    "occurred_at": "2026-12-08T00:00:00Z",
+    "skill": "linear_equation",
+    "student_id": null,
+    "subtopic": null,
+    "topic": "Denklemler"
+   },
+   "interaction_id": "e2e_hint",
+   "message": "7'yi karşı tarafa geçirince ne olur? Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+   "next_hint_level": 2,
+   "practice": null,
+   "verification_status": null
+  },
+  "similar_example": {
+   "action": "similar_example",
+   "board": null,
+   "event": {
+    "action": "similar_example",
+    "attempt_count": null,
+    "correctness": null,
+    "difficulty": "easy",
+    "event": "similar_example_requested",
+    "event_id": "e2e_similar_example",
+    "explanation_mode": null,
+    "lesson_id": "e2e_lesson",
+    "mistake_type": null,
+    "occurred_at": "2026-12-08T00:00:00Z",
+    "skill": "linear_equation",
+    "student_id": null,
+    "subtopic": null,
+    "topic": "Denklemler"
+   },
+   "interaction_id": "e2e_similar_example",
+   "message": "Şimdi sıra sende. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+   "next_hint_level": null,
+   "practice": {
+    "difficulty": "easy",
+    "practice_question_id": "e2e_practice",
+    "question": "Benzer soru: 5x - 3 = 2x + 9 ise x kaçtır?",
+    "question_expression": "5x - 3 = 2x + 9",
+    "skill_id": "linear_equation",
+    "subtopic": null,
+    "topic": "Denklemler"
+   },
+   "verification_status": null
+  },
+  "simplify": {
+   "action": "simplify",
+   "board": {
+    "board_id": "board_e2e_2",
+    "elements": [
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_1",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Denklemler",
+      "type": "title"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_2",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Ne arıyoruz? x",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_3",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "3x + 7 = 19",
+      "type": "known_values"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_4",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "Eşitliğin iki tarafına aynı işlem uygulanır.",
+      "type": "rule"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_5",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": "Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar. Örneğin $$\\frac{3x+7}{2}-\\frac{x-1}{3}+\\frac{5x+17}{6}-\\frac{2x+11}{12}+\\frac{7x-5}{24}$$ gibi uzun bir ifade de aynı kuralla sadeleşir.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_6",
+      "intervals": null,
+      "latex": "3x = 12",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_7",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_1",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_8",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": "Benzer terimleri toplayınca uzun satır kısalır: $$3x+7+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6=19+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6$$. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_9",
+      "intervals": null,
+      "latex": "3x = 12",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_10",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_2",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_11",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": "İki tarafı 3'e bölüyoruz. İç içe kök hatırlatması: $\\sqrt{2+\\sqrt{2+\\sqrt{2+\\sqrt{4}}}} = 2$ olur. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "teacher_note"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_12",
+      "intervals": null,
+      "latex": "x = 4",
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": null,
+      "type": "equation"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_13",
+      "intervals": null,
+      "latex": null,
+      "mark": "none",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": "step_3",
+      "text": "Sonraki adım",
+      "type": "arrow"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_14",
+      "intervals": null,
+      "latex": null,
+      "mark": "cross",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "7'yi karşıya geçirirken işaretini unutmak. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "type": "warning"
+     },
+     {
+      "exclusions": null,
+      "facts": null,
+      "graph": null,
+      "id": "board_15",
+      "intervals": null,
+      "latex": "x = 4",
+      "mark": "check",
+      "schematic": false,
+      "shape": null,
+      "source_step_id": null,
+      "text": "C) 4",
+      "type": "final_answer"
+     }
+    ],
+    "lesson_plan_id": "e2e_lesson",
+    "schema_version": "1.0.0",
+    "title": "Daha basit anlatım"
+   },
+   "event": {
+    "action": "simplify",
+    "attempt_count": null,
+    "correctness": null,
+    "difficulty": "easy",
+    "event": "simpler_explanation_requested",
+    "event_id": "e2e_simplify",
+    "explanation_mode": null,
+    "lesson_id": "e2e_lesson",
+    "mistake_type": null,
+    "occurred_at": "2026-12-08T00:00:00Z",
+    "skill": "linear_equation",
+    "student_id": null,
+    "subtopic": null,
+    "topic": "Denklemler"
+   },
+   "interaction_id": "e2e_simplify",
+   "message": "Önce 7'yi karşıya atıyoruz, sonra 3'e bölüyoruz. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar. Uzun bir kesir örneği: $$\\frac{3x+7}{2}-\\frac{x-1}{3}+\\frac{5x+17}{6}-\\frac{2x+11}{12}+\\frac{7x-5}{24}$$ ve iç içe kök: $\\sqrt{2+\\sqrt{2+\\sqrt{2+\\sqrt{4}}}}$.",
+   "next_hint_level": null,
+   "practice": null,
+   "verification_status": null
+  }
+ },
+ "lesson": {
+  "board": {
+   "board_id": "board_e2e_1",
+   "elements": [
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_1",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": null,
+     "text": "Denklemler",
+     "type": "title"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_2",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": null,
+     "text": "Ne arıyoruz? x",
+     "type": "teacher_note"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_3",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": null,
+     "text": "3x + 7 = 19",
+     "type": "known_values"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_4",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": null,
+     "text": "Eşitliğin iki tarafına aynı işlem uygulanır.",
+     "type": "rule"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_5",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_1",
+     "text": "Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar. Örneğin $$\\frac{3x+7}{2}-\\frac{x-1}{3}+\\frac{5x+17}{6}-\\frac{2x+11}{12}+\\frac{7x-5}{24}$$ gibi uzun bir ifade de aynı kuralla sadeleşir.",
+     "type": "teacher_note"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_6",
+     "intervals": null,
+     "latex": "3x = 12",
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_1",
+     "text": null,
+     "type": "equation"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_7",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_1",
+     "text": "Sonraki adım",
+     "type": "arrow"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_8",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_2",
+     "text": "Benzer terimleri toplayınca uzun satır kısalır: $$3x+7+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6=19+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6$$. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+     "type": "teacher_note"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_9",
+     "intervals": null,
+     "latex": "3x = 12",
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_2",
+     "text": null,
+     "type": "equation"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_10",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_2",
+     "text": "Sonraki adım",
+     "type": "arrow"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_11",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_3",
+     "text": "İki tarafı 3'e bölüyoruz. İç içe kök hatırlatması: $\\sqrt{2+\\sqrt{2+\\sqrt{2+\\sqrt{4}}}} = 2$ olur. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+     "type": "teacher_note"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_12",
+     "intervals": null,
+     "latex": "x = 4",
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_3",
+     "text": null,
+     "type": "equation"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_13",
+     "intervals": null,
+     "latex": null,
+     "mark": "none",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": "step_3",
+     "text": "Sonraki adım",
+     "type": "arrow"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_14",
+     "intervals": null,
+     "latex": null,
+     "mark": "cross",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": null,
+     "text": "7'yi karşıya geçirirken işaretini unutmak. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+     "type": "warning"
+    },
+    {
+     "exclusions": null,
+     "facts": null,
+     "graph": null,
+     "id": "board_15",
+     "intervals": null,
+     "latex": "x = 4",
+     "mark": "check",
+     "schematic": false,
+     "shape": null,
+     "source_step_id": null,
+     "text": "C) 4",
+     "type": "final_answer"
+    }
+   ],
+   "lesson_plan_id": "e2e_lesson",
+   "schema_version": "1.0.0",
+   "title": "Denklemler"
+  },
+  "correction_attempted": false,
+  "curriculum_check": null,
+  "education_context": null,
+  "educational_provenance": null,
+  "lesson": {
+   "concept_id": "concept_linear_equation",
+   "content": {
+    "common_mistake": "7'yi karşıya geçirirken işaretini unutmak. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+    "final_answer": "C) 4",
+    "final_answer_expressions": [
+     {
+      "latex": "x = 4",
+      "type": "equation"
+     }
+    ],
+    "key_rule": "Eşitliğin iki tarafına aynı işlem uygulanır.",
+    "known_values": [
+     "3x + 7 = 19"
+    ],
+    "mathematical_model": null,
+    "mini_example": [],
+    "mistake_type": null,
+    "physics_model": null,
+    "prerequisite_reminder": null,
+    "question_understanding": "x'i yalnız bırakacağız. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+    "shortcut": null,
+    "steps": [
+     {
+      "explanation": "Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar. Örneğin $$\\frac{3x+7}{2}-\\frac{x-1}{3}+\\frac{5x+17}{6}-\\frac{2x+11}{12}+\\frac{7x-5}{24}$$ gibi uzun bir ifade de aynı kuralla sadeleşir.",
+      "expressions": [
+       {
+        "latex": "3x = 12",
+        "type": "equation"
+       }
+      ],
+      "id": "step_1",
+      "title": "Sabit terimi karşıya at",
+      "type": "transformation",
+      "visual_reference": null
+     },
+     {
+      "explanation": "Benzer terimleri toplayınca uzun satır kısalır: $$3x+7+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6=19+2x-5+4x+9-6x-3+8x+1-7x+11-2x+4+5x-6$$. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "expressions": [
+       {
+        "latex": "3x = 12",
+        "type": "equation"
+       }
+      ],
+      "id": "step_2",
+      "title": "Uzun satırı düzenle",
+      "type": "transformation",
+      "visual_reference": null
+     },
+     {
+      "explanation": "İki tarafı 3'e bölüyoruz. İç içe kök hatırlatması: $\\sqrt{2+\\sqrt{2+\\sqrt{2+\\sqrt{4}}}} = 2$ olur. Bu adımda eşitliğin iki tarafına aynı işlemi uyguluyoruz; böylece denklemin dengesi bozulmuyor ve bilinmeyeni yalnız bırakmaya bir adım daha yaklaşıyoruz. Özellikle sınavda işaret hatası en sık yapılan yanlışlardan biri olduğu için her satırı yazarken sol ve sağ tarafı ayrı ayrı kontrol etmek çok işe yarar.",
+      "expressions": [
+       {
+        "latex": "x = 4",
+        "type": "equation"
+       }
+      ],
+      "id": "step_3",
+      "title": "Katsayıya böl",
+      "type": "result",
+      "visual_reference": null
+     }
+    ],
+    "strategy": "Sabit terimi temizleyip katsayıya bölelim.",
+    "strategy_id": "strategy_isolate",
+    "takeaway": "Önce sabitleri, sonra katsayıyı temizle.",
+    "teacher_tip": null,
+    "unknown": "x"
+   },
+   "learning_objectives": [
+    "denklem çözmek"
+   ],
+   "lesson_generation_ms": 1,
+   "lesson_plan_id": "e2e_lesson",
+   "lesson_plan_version": "1",
+   "model": "fixture",
+   "provider": "fixture",
+   "schema_": {
+    "name": "teacherai.lesson_plan",
+    "version": "1.0.0"
+   },
+   "source_analysis": {
+    "answer_choices": [
+     "A) 2",
+     "B) 3",
+     "C) 4",
+     "D) 5"
+    ],
+    "confidence": 0.95,
+    "debug": null,
+    "difficulty": "easy",
+    "exam_context": null,
+    "image_status": "valid_math_question",
+    "integrity": {
+     "checks": [
+      {
+       "code": "clean",
+       "element": null,
+       "impact": "noncritical"
+      }
+     ],
+     "choices": [
+      {
+       "canonical": "2",
+       "content": "2",
+       "id": "choice_1",
+       "kind": "number",
+       "label": "A",
+       "label_origin": "printed",
+       "latex": "2",
+       "order": 0,
+       "statement_refs": []
+      },
+      {
+       "canonical": "3",
+       "content": "3",
+       "id": "choice_2",
+       "kind": "number",
+       "label": "B",
+       "label_origin": "printed",
+       "latex": "3",
+       "order": 1,
+       "statement_refs": []
+      },
+      {
+       "canonical": "4",
+       "content": "4",
+       "id": "choice_3",
+       "kind": "number",
+       "label": "C",
+       "label_origin": "printed",
+       "latex": "4",
+       "order": 2,
+       "statement_refs": []
+      },
+      {
+       "canonical": "5",
+       "content": "5",
+       "id": "choice_4",
+       "kind": "number",
+       "label": "D",
+       "label_origin": "printed",
+       "latex": "5",
+       "order": 3,
+       "statement_refs": []
+      }
+     ],
+     "clarifications": [],
+     "corrections": [],
+     "decision": "ready",
+     "expressions": [
+      {
+       "canonical": "3 * x + 7 = 19",
+       "id": "expr_1",
+       "index": 0,
+       "latex": "3 x + 7 = 19",
+       "normalizations": [],
+       "reason": null,
+       "role": "given",
+       "source": "3x + 7 = 19",
+       "status": "parsed"
+      }
+     ],
+     "image": [],
+     "intent": {
+      "answer_strategy": "solve_first_hidden",
+      "choice_dependent": false,
+      "kind": "find_variable",
+      "markers": [],
+      "statement_labels": []
+     },
+     "recheck_limit": 0,
+     "rechecks_used": 0,
+     "recovery": "none",
+     "revision": 1,
+     "revision_origin": "vision",
+     "schema_version": "1.0.0",
+     "subject": "mathematics",
+     "subject_origin": "canonical_label",
+     "uncertainties": []
+    },
+    "is_valid_question": true,
+    "language": "tr",
+    "mathematical_expressions": [
+     "3x + 7 = 19"
+    ],
+    "model": "fixture",
+    "normalized_preview_url": null,
+    "ocr_uncertainties": [],
+    "processing_time_ms": 1,
+    "provider": "fixture",
+    "question_text": "3x + 7 = 19 denkleminde x kaçtır?",
+    "question_type": "multiple_choice",
+    "rejection_reason": null,
+    "request_id": "e2e_analysis",
+    "revision": 1,
+    "source": {
+     "question_count": 1,
+     "regions": [],
+     "statements": [],
+     "target_question_clear": true,
+     "uncertainties": []
+    },
+    "subject": "Matematik",
+    "subtopic": null,
+    "topic": "Denklemler",
+    "visual_elements": {
+     "description": null,
+     "has_diagram": false,
+     "has_geometry_figure": false,
+     "has_graph": false,
+     "has_table": false,
+     "relationships": [],
+     "relevant_visual_facts": [],
+     "visual_relevance": "none"
+    }
+   },
+   "status": "verification_pending"
+  },
+  "method_check": null,
+  "total_processing_ms": 1,
+  "verification": {
+   "checks": [
+    {
+     "detail": "Denklem güvenli ayrıştırıldı.",
+     "id": "original_equation",
+     "kind": "equation",
+     "operation": null,
+     "reason": null,
+     "statement": "3x + 7 = 19",
+     "status": "passed"
+    },
+    {
+     "detail": "Çözüm kümesi korundu.",
+     "id": "step_1_0",
+     "kind": "transformation",
+     "operation": "subtract_both_sides",
+     "reason": "solution_set_preserved",
+     "statement": "3x = 12",
+     "status": "passed"
+    },
+    {
+     "detail": "Çözüm kümesi korundu.",
+     "id": "step_2_0",
+     "kind": "transformation",
+     "operation": "factor",
+     "reason": "solution_set_preserved",
+     "statement": "3x = 12",
+     "status": "passed"
+    },
+    {
+     "detail": "Çözüm kümesi korundu.",
+     "id": "step_3_0",
+     "kind": "transformation",
+     "operation": "isolate_variable",
+     "reason": "solution_set_preserved",
+     "statement": "x = 4",
+     "status": "passed"
+    },
+    {
+     "detail": "Bağımsız çözüm kümesi: ['4']",
+     "id": "final_answer",
+     "kind": "final_answer",
+     "operation": null,
+     "reason": "target_value_matched",
+     "statement": "C) 4",
+     "status": "passed"
+    },
+    {
+     "detail": "Hesaplanan değer C seçeneğiyle uyumlu.",
+     "id": "answer_choice",
+     "kind": "final_answer",
+     "operation": null,
+     "reason": null,
+     "statement": "C) 4",
+     "status": "passed"
+    }
+   ],
+   "choice_match": {
+    "matched_labels": [
+     "C"
+    ],
+    "provider_label": "C",
+    "status": "matched",
+    "value": "4",
+    "value_origin": "independent"
+   },
+   "confidence": 0.7,
+   "contradiction": false,
+   "engine": "sympy",
+   "engine_version": "1.14.0",
+   "final_answer_verified": true,
+   "graph": null,
+   "mathematics": {
+    "alternatives": [],
+    "capability": "partially_verifiable",
+    "checks": [
+     {
+      "area": "geometry",
+      "detail": "Benzerlik kullanılmış; önkoşul (similar) kabul edilmiş bir olgu olarak yok.",
+      "id": "mention_similarity",
+      "material": false,
+      "reason": "theorem_preconditions_unmet",
+      "scope": "exact",
+      "statement": null,
+      "status": "failed"
+     },
+     {
+      "area": "solution_set",
+      "detail": "finite: 4",
+      "id": "solution_set",
+      "material": false,
+      "reason": "solution_set_exact",
+      "scope": "exact",
+      "statement": "3x + 7 = 19",
+      "status": "passed"
+     },
+     {
+      "area": "solution_set",
+      "detail": null,
+      "id": "claimed_solution_set",
+      "material": false,
+      "reason": "claimed_set_complete",
+      "scope": "exact",
+      "statement": null,
+      "status": "passed"
+     },
+     {
+      "area": "transformation",
+      "detail": "Çözüm kümesi (özgün tanım kümesinde) korundu.",
+      "id": "step_1_0_equivalence",
+      "material": false,
+      "reason": "step_equivalent",
+      "scope": "exact",
+      "statement": "3x = 12",
+      "status": "passed"
+     },
+     {
+      "area": "transformation",
+      "detail": "Çözüm kümesi (özgün tanım kümesinde) korundu.",
+      "id": "step_2_0_equivalence",
+      "material": false,
+      "reason": "step_equivalent",
+      "scope": "exact",
+      "statement": "3x = 12",
+      "status": "passed"
+     },
+     {
+      "area": "transformation",
+      "detail": "Çözüm kümesi (özgün tanım kümesinde) korundu.",
+      "id": "step_3_0_equivalence",
+      "material": false,
+      "reason": "step_equivalent",
+      "scope": "exact",
+      "statement": "x = 4",
+      "status": "passed"
+     }
+    ],
+    "domain_exclusions": [],
+    "geometry_facts": [],
+    "graph_asymptotes": [],
+    "graph_expression": null,
+    "graph_holes": [],
+    "graph_points": [],
+    "graph_segments": [],
+    "material_count": 0,
+    "material_failures": [],
+    "model_kind": "none",
+    "model_status": "absent",
+    "notes_tr": [],
+    "schema_version": "1.0.0",
+    "solution_set": {
+     "conditions": [],
+     "domain": "real",
+     "elements": [
+      "4"
+     ],
+     "exact": true,
+     "exclusions": [],
+     "intervals": [],
+     "kind": "finite",
+     "truncated": false,
+     "variable": "x"
+    },
+    "specialist_status": "completed",
+    "strategies": [],
+    "topic_evidence": "structural",
+    "topics": [
+     "dogrusal_denklemler"
+    ]
+   },
+   "physics": null,
+   "processing_time_ms": 1,
+   "status": "partially_verified",
+   "target": {
+    "claim_role": "target",
+    "given": [
+     "3x + 7 = 19"
+    ],
+    "intermediate": [
+     "x = 4"
+    ],
+    "option_origin": "independent",
+    "outcome": "passed",
+    "provider_claim": [
+     "4"
+    ],
+    "reason": "target_value_matched",
+    "requested": [
+     "4"
+    ],
+    "selected_option": "C",
+    "target": {
+     "expression": null,
+     "integer_only": false,
+     "kind": "variable_value",
+     "latex": null,
+     "markers": [],
+     "origin": "deterministic",
+     "source": null,
+     "variable": "x"
+    }
+   },
+   "warnings": [
+    "Matematik uzmanlık denetimi tamamlanamadı veya model/cevap uyumunu doğrulayamadı."
+   ]
+  }
+ },
+ "practice_feedback": {
+  "attempt_number": 1,
+  "can_show_solution": false,
+  "correct": true,
+  "event": {
+   "action": "practice",
+   "attempt_count": null,
+   "correctness": null,
+   "difficulty": "easy",
+   "event": "practice_correct",
+   "event_id": "e2e_practice",
+   "explanation_mode": null,
+   "lesson_id": "e2e_lesson",
+   "mistake_type": null,
+   "occurred_at": "2026-12-08T00:00:00Z",
+   "skill": "linear_equation",
+   "student_id": null,
+   "subtopic": null,
+   "topic": "Denklemler"
+  },
+  "message": "Harika! x = 4 doğru.",
+  "mistake_type": "unknown"
+ }
+}

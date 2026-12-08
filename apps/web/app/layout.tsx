@@ -10,6 +10,10 @@ import { AppNav } from './components/AppNav';
 export const metadata: Metadata = {
   title: 'TeacherAI | Matematiği mantığıyla öğren',
   description: 'Matematik sorunu yükle; TeacherAI matematiksel olarak kontrol edip öğretmen gibi adım adım anlatsın.',
+  // RELEASE-MATH-V1 §5: Safari "Ana Ekrana Ekle". Simge bağlantıları app/icon.png ve app/apple-icon.png'den üretilir.
+  applicationName: 'TeacherAI',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'TeacherAI', statusBarStyle: 'default' },
 };
 
 // TA-006: güvenli alan (çentik), ekran klavyesi ve tema rengi. Yakınlaştırma kapatılmaz (erişilebilirlik).
