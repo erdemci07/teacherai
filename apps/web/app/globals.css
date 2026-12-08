@@ -397,8 +397,11 @@ body{background:radial-gradient(circle at 20% 0%,rgba(124,58,237,.18),transparen
 .adaptiveResponse form button,.moreHint{min-height:48px;padding:10px 16px;border:0;border-radius:16px;background:var(--brand);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .adaptiveResponse form button:disabled{opacity:.6;cursor:default}
 .adaptiveResponse form [role=status]{padding:10px 12px;border-radius:12px;background:#eef6ff}
-/* Izgara: ≤360px tek sütun, 361–699px iki sütun, ≥700px beş sütun (önceki dağınık medya kurallarının etkin sonucu). */
-@media(min-width:700px){.interactionActions{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* Izgara: ≤360px tek sütun, 361–699px iki sütun. ≥700px'te panel dar sütunda (~370px) durduğu için sabit beş sütun
+   düğmeleri ~60px'e indiriyor ve uzun sözcük düğmeden taşıyordu (Linux WebKit'te sayfa taşması); sütun sayısı panel
+   genişliğine göre belirlenir. */
+@media(min-width:700px){.interactionActions{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+.teacherActionList button strong,.teacherActionList button small{overflow-wrap:anywhere}
 @media(max-width:360px){.interactionActions{grid-template-columns:1fr}}
 @media(max-width:640px){.interactionActions button{white-space:normal}}
 @media(min-width:768px){.teacherActionList button{min-height:70px}}
