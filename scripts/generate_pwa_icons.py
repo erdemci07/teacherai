@@ -4,7 +4,7 @@
     python -m scripts.generate_pwa_icons --check  # dosyalar güncel değilse çıkış kodu 1
 
 Maskot önce saydam kenarlarından kırpılır. iOS saydamlığı siyaha çevirdiği için ``apple-icon.png`` ve maskelenebilir
-simge opak marka zemini (#f6f1e7) taşır. Aynı girdiden her çalıştırmada aynı baytlar üretilir.
+simge opak marka zemini (#f6f1e7) taşır. Aynı girdiden her çalıştırmada aynı pikseller üretilir; --check pikselleri karşılaştırır (zlib baytları platforma göre değişir).
 """
 
 from __future__ import annotations
@@ -58,6 +58,19 @@ def outputs() -> dict[str, bytes]:
     return files
 
 
+def pixels(data: bytes) -> list[tuple]:
+    """Görüntünün kendisi: her kare (ICO'da her boyut) için boyut, kip ve piksel baytları. PNG/ICO sıkıştırma baytları
+    platformun zlib sürümüne göre değişir (Windows ≠ Linux CI); denetim kodlanmış baytları değil pikselleri karşılaştırır."""
+    image = Image.open(io.BytesIO(data))
+    if image.format == "ICO":
+        frames = []
+        for size in sorted(image.ico.sizes()):
+            frame = image.ico.getimage(size).convert("RGBA")
+            frames.append((frame.size, frame.mode, frame.tobytes()))
+        return frames
+    return [(image.size, image.mode, image.tobytes())]
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--check", action="store_true")
@@ -66,7 +79,7 @@ def main(argv=None) -> int:
     for path, data in outputs().items():
         target = ROOT / path
         if args.check:
-            if not target.exists() or target.read_bytes() != data:
+            if not target.exists() or pixels(target.read_bytes()) != pixels(data):
                 stale.append(path)
         else:
             target.parent.mkdir(parents=True, exist_ok=True)
