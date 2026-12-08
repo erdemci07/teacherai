@@ -236,3 +236,47 @@ Veri konumu değişirse (`docs/privacy/gizlilik-metni-taslak.md`) şunlar günce
 - Hesap silmenin yeni projede çalıştığı bilgisi
 
 K1(b)'de kullanıcılara yeniden giriş gerekeceği duyurulur. Hukuki değerlendirme Erdem'e aittir.
+
+## Ara düzen (release-math-v1)
+
+Acil matematik sürümü için tek proje geçişi ertelendi. Blaze yükseltmesi, Firestore oluşturma, Auth taşıma ve veri kopyalama bu sürümde yapılmaz. Mevcut kaynaklarla şu düzen kurulur:
+
+| Parça | Yer |
+| --- | --- |
+| Hosting (kullanıcı adresi aynı) | `teacherai-07` → `https://teacherai-07.web.app` |
+| Auth, Firestore (eur3), Secret Manager, yeni Cloud Run | `math-ai-07`, Cloud Run `europe-west1` |
+| Eski Cloud Run (us-east4) | Dokunulmaz; geri dönüş yolu |
+
+- Dağıtım profili: `scripts/deploy-release-math-v1.json`. Plan: `python -m scripts.deploy_plan --profile scripts/deploy-release-math-v1.json --mode bootstrap`.
+- Arka uçta proje kimliği tektir: `TEACHERAI_FIREBASE_PROJECT_ID = TEACHERAI_FIREBASE_AUTH_PROJECT_ID = math-ai-07`.
+- `firebase.json`: projeler arası Cloud Run rewrite'ı çalışmaz. `/s/:id` yeni servisin belirlenimci adresine (`https://teacherai-api-584518659954.europe-west1.run.app/s/:id`) 302 ile yönlenir. Dağıtım planı bu adresin gerçekten yeni servise ulaştığını `/api/v1/health` ile doğrular.
+- Web: `NEXT_PUBLIC_API_BASE_URL` yeni servis URL'si, `NEXT_PUBLIC_FIREBASE_*` math-ai-07 "TeacherAI Web" uygulamasının yapılandırması. Auth yetkili alan adlarında `teacherai-07.web.app` ve `teacherai-07.firebaseapp.com` bulunmalıdır.
+
+### Kurulum sırası ([W] adımlar yalnız onayla; her komut çalıştırılmadan önce tam metniyle gösterilir)
+
+| # | Adım | Sınıf |
+| --- | --- | --- |
+| A1 | `python -m scripts.migration.audit_projects --source math-ai-07 --target teacherai-07 --output docs/migration/TA-005-audit-live.md`. Auth kullanıcıları ve web uygulaması math-ai-07'de değilse dur. | [R] |
+| A2 | `firebase apps:sdkconfig WEB <appId> --project math-ai-07` (yalnız okunur; değerler repoya yazılmaz) | [R] |
+| A3 | Auth yetkili alan adları (Firebase Console). Eksikse Erdem ekler. | [R]/Erdem |
+| B1 | `gcloud artifacts repositories create teacherai --repository-format=docker --location=europe-west1 --project math-ai-07` | [W] |
+| B2 | `gcloud iam service-accounts create teacherai-api-runtime --display-name="TeacherAI API runtime" --project math-ai-07` | [W] |
+| B3 | `gcloud projects add-iam-policy-binding math-ai-07 --member=serviceAccount:teacherai-api-runtime@math-ai-07.iam.gserviceaccount.com --role=roles/datastore.user --condition=None` | [W] |
+| B4 | `gcloud projects add-iam-policy-binding math-ai-07 --member=serviceAccount:teacherai-api-runtime@math-ai-07.iam.gserviceaccount.com --role=roles/firebaseauth.admin --condition=None` (hesap silme: `delete_user`, `revoke_refresh_tokens`; `verify_id_token(check_revoked=True)`) | [W] |
+| B5 | `gcloud secrets add-iam-policy-binding openai-api-key --member=serviceAccount:teacherai-api-runtime@math-ai-07.iam.gserviceaccount.com --role=roles/secretmanager.secretAccessor --project math-ai-07` (yalnız bu secret) | [W] |
+| C1 | Firestore ön kontrolü: 6 TTL alanında süresi geçmiş belge sayısı; canlı indeksler ve kurallarla dosya farkı. `shared_solutions` silinecekse dur. | [R] |
+| C2 | `firebase deploy --only firestore:indexes,firestore:rules --project math-ai-07` (indeks silme sorusuna "hayır"; `--force` yok) ve 6 TTL alanı için `gcloud firestore fields ttls update` | [W] |
+| D1 | `python -m scripts.deploy_plan --profile scripts/deploy-release-math-v1.json --mode bootstrap` (plan), sonra `--execute` (main'den, etiketli commit) | [W] |
+| D2 | `firebase hosting:channel:deploy release-math-v1 --project teacherai-07` → smoke testleri | [W] |
+| D3 | `firebase deploy --only hosting --project teacherai-07` → kısa tekrar ve eski `/s/<id>` bağlantıları | [W] |
+
+### Geri dönüş
+
+1. Hosting: Firebase Console → Hosting (teacherai-07) → Release history → önceki sürüm → Rollback. Önceki sürüm `/s/**` isteklerini us-east4 servisine yönlendirir; o servis yerinde ve değişmemiştir.
+2. Yeni servis (europe-west1) silinmez; trafik almaz hale gelir. Gerekirse `gcloud run services update-traffic` ile önceki revizyona dönülür.
+3. Firestore indeks ve kuralları yalnız eklemeli dağıtıldığı için geri alma gerektirmez; TTL politikası `gcloud firestore fields ttls update --disable-ttl` ile kapatılır.
+4. Eski servis `development` modunda ve eski kodla çalışır (TA-005 denetimi); geri dönüş yalnız kesinti sırasında kullanılmalıdır.
+
+### Tek proje geçişine dönüş
+
+Geçiş yapılınca `firebase.json` `/s/**` rewrite'ına döner, `scripts/deploy-production.json` kullanılır ve `test_deployment_contract.py` içindeki ara düzen izni kaldırılır.

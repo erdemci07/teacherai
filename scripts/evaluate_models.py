@@ -496,6 +496,14 @@ def parser():
         if name == "matrix":
             sub.add_argument("--pack-images-to-anthropic", action="store_true",
                              help="Yalnız Erdem'in kendi paket görselleri; production izni açılmaz.")
+    release = commands.add_parser("release", help="RELEASE-MATH-V1: smoke setiyle OpenAI model doğrulaması.")
+    release.add_argument("--dry-run", action="store_true")
+    release.add_argument("--allow-paid", action="store_true")
+    release.add_argument("--max-usd", type=float)
+    release.add_argument("--max-calls", type=int)
+    release.add_argument("--vision", nargs="+", default=["gpt-6.1-terra:low", "gpt-6-luna:medium"])
+    release.add_argument("--lesson", nargs="*", default=["gpt-6.1-terra:medium"])
+    release.add_argument("--selected-vision", help="ders koşusunda kullanılacak Vision (varsayılan: ilk Vision adayı)")
     scored = commands.add_parser("matrix-score", help="TA-009B: kör puanları eşleme anahtarıyla birleştir (çağrı yok).")
     scored.add_argument("folder", type=Path)
     return root
@@ -518,6 +526,21 @@ def main(argv=None, settings=None, client_factory=None, out_root=ROOT / "eval-re
         print(json.dumps(eval_matrix.score(args.folder), ensure_ascii=False, indent=2))
         return 0
     settings = settings or get_settings()
+    if args.mode == "release":
+        from scripts import release_validation
+
+        for spec in args.vision + args.lesson + ([args.selected_vision] if args.selected_vision else []):
+            model, _, effort = spec.partition(":")
+            if model_catalog.provider_of(model) != "openai":
+                parser().error(f"{model}: yalnız OpenAI modelleri (Anthropic kullanılmaz). Çağrı yapılmadı.")
+            validate_effort(model, effort or None)
+        if not args.dry_run:
+            missing = [flag for flag, value in (("--allow-paid", args.allow_paid), ("--max-usd", args.max_usd),
+                                                ("--max-calls", args.max_calls)) if not value]
+            if missing or not settings.openai_api_key or not settings.ai_enabled:
+                parser().error("Ücretli koşu için birlikte gerekli: --allow-paid, --max-usd, --max-calls ve OPENAI_API_KEY. Çağrı yapılmadı.")
+        logging.basicConfig(level=logging.WARNING, format="%(message)s")
+        return asyncio.run(release_validation.run(args, settings))
     if args.mode in ("matrix", "regress"):
         from scripts import eval_matrix
 

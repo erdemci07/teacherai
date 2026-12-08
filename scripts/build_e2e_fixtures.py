@@ -37,10 +37,18 @@ def build() -> dict:
         PracticeFeedback,
         PracticePublic,
     )
-    from apps.api.app.features.lessons.schemas import Expression, LessonContent, LessonPlan, Step
+    from apps.api.app.features.lessons.schemas import (
+        Expression,
+        LessonContent,
+        LessonPlan,
+        Step,
+    )
     from apps.api.app.features.lessons.service import GeneratedLesson
     from apps.api.app.features.mathai.service import MathAIService
-    from apps.api.app.features.vision.schemas import VisionAnalysis, VisionProviderAnalysis
+    from apps.api.app.features.vision.schemas import (
+        VisionAnalysis,
+        VisionProviderAnalysis,
+    )
 
     question = "3x + 7 = 19 denkleminde x kaçtır?"
     source = VisionProviderAnalysis.model_validate({
